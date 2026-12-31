@@ -67,6 +67,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path staging | Out-Null
           Copy-Item build/Release/po3_PhotoMode.dll staging/
           Copy-Item build/Release/po3_PhotoMode.pdb staging/
+          Copy-Item -Recurse build/Docs staging/
 
       - name: Upload binaries
         uses: actions/upload-artifact@v4
@@ -139,6 +140,7 @@ jobs:
           mkdir -p "$stage/SKSE/Plugins"
           cp -r Skyrim/Data/. "$stage/"
           cp bin/po3_PhotoMode.dll bin/po3_PhotoMode.pdb "$stage/SKSE/Plugins/"
+          cp -r bin/Docs "$stage/"
           sudo apt-get update && sudo apt-get install -y p7zip-full
           7z a -t7z -mx=9 "${stage}.7z" "$stage"
           echo "archive=${stage}.7z" >> "$GITHUB_OUTPUT"

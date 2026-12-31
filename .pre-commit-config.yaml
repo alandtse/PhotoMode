@@ -10,6 +10,7 @@ exclude: |
   (?x)^(
     extern/.*|
     cmake/ports/.*|
+    licenses/.*|
     COPYING|
     EXCEPTIONS\.md|
     Skyrim/Data/Interface/Translations/.*|
